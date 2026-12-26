@@ -1,0 +1,80 @@
+<h1 id ="changehere">hello</h1>
+<button onclick="inputchfb()">change input</button>
+<input id="inputpart" palceholder ="password">
+
+<div id ="output">
+</div>
+<div id ="input"></div>
+<style>
+    #error{
+        display: none;
+        color: brown;
+        font-size: 8px;
+    }
+
+</style>
+
+<input type="text", id="name">
+
+<button onclick="savename()">save</button>
+<button onclick="getname()"> get</button>
+
+<input id="input- umber-1"placeholder="number 1" type="text">
+<input id="input- umber-2"placeholder="number 2" type="text">
+
+<button onclick="inputchfb"()>calculate </button>
+<div id="output"> output</div>
+<div id="error">both student shoukld be number</div>
+
+<script>
+    function savename(){
+        let n= document.getElementById("name").value
+        localStorage.setItem("name",n);
+
+    }
+
+    function getname(){
+        let m= sessionStorage.getElementById("name")
+        document.getElementById("fromlocal").innerHTML =n
+    }
+</script>
+
+<script>
+    function inputchfb(){
+    let a= document.getElementById("inputpart")
+    let b= document.getElementById("error")
+    console.log(a.value) 
+    
+     let pattern =/^[^\s@]+@[^\s@]+\.[^\s@]+$/   //regrex pattern of js
+     if(pattern.test(a.value))
+     {
+
+        b.style.display="none"
+          document.getElementById("changehere").innerHTML(b.value)
+
+     }
+     else{
+        b.style.display="block"
+     }
+
+
+    let e = document.getElementById("error")
+    let f= document.getElementById("output")
+    let patern = /^[0-9]+$/;
+    if(pattern.test(a.value)&& pattern.test(pb.value)){
+        e.style.display = "none"
+        f.innerHTML = Number(a.value)+Number(b.value)
+    }
+    else{
+        e.style.display ="block"
+    }
+
+
+
+
+
+
+    }
+
+  
+</script>

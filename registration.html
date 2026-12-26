@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>oo4</title>
+</head>
+<body>
+
+  <form onsubmit="return check()" novalidate>
+    <label>Full Name:</label>
+    <p><input id="n" placeholder="Full Name"></p>
+    <label>Email:</label>
+    <p><input id="e" type="email" placeholder="Email"></p>
+    <label>Password:</label>
+    <p><input id="p" type="password" placeholder="Password"></p>
+    <p><input id="c" type="password" placeholder="Confirm Password"></p>
+    <label>Age:</label>
+    <p><input id="a" type="number" placeholder="Age"></p>
+    <p><input id="t" type="checkbox"> I agree to terms & conditions</p>
+    <button>Submit</button>
+    <p id="err" style="color:red"></p>
+    <button type="button" id="clearBtn" onclick="clearUsers()" style="display:none">Clear All Users</button>
+  </form>
+
+  <h2>Registered Users</h2>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr><th>S.N.</th><th>Name</th><th>Email</th><th>Age</th></tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <script>
+    // Read users from localStorage (empty array if none)
+    function getUsers() {
+      return JSON.parse(localStorage.getItem("users")) || [];
+    }
+
+    // Fill the table
+    function showUsers() {
+      var users = getUsers();
+      list.innerHTML = "";
+      for (var i = 0; i < users.length; i++) {
+        var row = list.insertRow();
+        row.insertCell().textContent = i + 1;
+        row.insertCell().textContent = users[i].name;
+        row.insertCell().textContent = users[i].email;
+        row.insertCell().textContent = users[i].age;
+      }
+    }
+
+    function check() {
+      var errors = [];
+      clearBtn.style.display = "none";
+
+      if (n.value.trim().length < 3) errors.push("Name must be at least 3 characters");
+      if (!/^\S+@\S+\.\S+$/.test(e.value)) errors.push("Enter a valid email");
+      if (p.value.length < 6) errors.push("Password must be at least 6 characters");
+      if (c.value === "" || c.value !== p.value) errors.push("Confirm Password must match");
+      if (Number(a.value) < 18) errors.push("Age must be 18 or above");
+      if (!t.checked) errors.push("You must agree to the terms");
+
+      err.innerHTML = errors.join("<br>");
+      if (errors.length > 0) return false;
+
+      var users = getUsers();
+      var email = e.value.trim().toLowerCase();
+
+      // Same email means already registered
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].email === email) {
+          err.textContent = "User already registered";
+          clearBtn.style.display = "inline";
+          return false;
+        }
+      }
+
+      // Password is not stored
+      var user = { name: n.value.trim(), email: email, age: Number(a.value) };
+      users.push(user);
+      localStorage.setItem("users", JSON.stringify(users));
+
+      showUsers();
+      alert("Registration successful!");
+      return false;
+    }
+
+    function clearUsers() {
+      localStorage.removeItem("users");
+      err.textContent = "";
+      clearBtn.style.display = "none";
+      showUsers();
+    }
+
+    showUsers();   // show saved users when the page loads
+  </script>
+
+</body>
+</html>
